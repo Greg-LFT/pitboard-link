@@ -68,9 +68,6 @@ Prévu pour toute imprimante **Klipper + Moonraker** (Voron, RatRig, Sovol, Eleg
 avec accès root…), sans essai à ce jour. Les vidéos H.264 (camera-streamer, go2rtc) n'ont pas encore été
 essayées sur matériel réel.
 
-Non pris en charge : Bambu Lab (à suivre avec un PitBoard S3, ou directement par l'application sur le
-WiFi), OctoPrint, Prusa, Marlin.
-
 ## Compiler
 
 ```sh
