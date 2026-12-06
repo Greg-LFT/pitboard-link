@@ -565,6 +565,14 @@ func (a *App) handle(ctx context.Context, method, path string, q url.Values, bod
 			return 503, "application/json", []byte(`{"error":"caméra indisponible"}`), nil
 		}
 		return 200, "image/jpeg", f, map[string]string{"X-Cam-Seq": strconv.FormatUint(seq, 10)}
+	case path == "/api/kl" && (method == "GET" || method == "POST"):
+		// 1.7.0 : passerelle Moonraker (page imprimante de l'app), chemin Moonraker dans ?path=
+		kk, ok := kl.(*Klipper)
+		if !ok {
+			return js(404, `{"error":"imprimante Klipper inconnue"}`)
+		}
+		c, m, b := kk.Proxy(method, q.Get("path"), body)
+		return c, m, b, nil
 	case method == "POST" && path == "/api/cancel":
 		c, s := kl.Cancel()
 		return js(c, s)

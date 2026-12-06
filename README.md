@@ -40,6 +40,11 @@ Architectures : arm64, armv7, mipsle, amd64. Chaque exécutable est vérifié pa
 - Un Link par imprimante : il suit la machine sur laquelle il est installé, et seulement elle.
 - Progression, temps restant, températures, ventilateurs, objets, historique, miniature du fichier.
 - Commandes : pause, reprise, annulation, ignorer un objet.
+- Pilotage depuis l'application (1.7) : fichiers de l'imprimante (miniature, durée, filament, dernier
+  résultat) et lancement d'une impression, températures et préchauffes, vitesse, débit, ventilateur,
+  ajustement du Z, mise à l'origine, déplacements, extrusion, bed mesh (mesure, profils), macros.
+  Liste blanche de chemins Moonraker et de commandes G-code ; mouvements, extrusion et lancement
+  refusés pendant une impression.
 - Caméra : MJPEG (mjpg-streamer, ustreamer, crowsnest) ; vidéo H.264 sans réencodage quand la webcam
   est servie par camera-streamer ou go2rtc (mode automatique).
 - Dernier état gardé par l'application quand l'imprimante est éteinte.
