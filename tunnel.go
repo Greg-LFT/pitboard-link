@@ -662,15 +662,18 @@ func (t *Tunnel) camSession(slot int) error {
 			continue
 		}
 		// 1.1.2 : 20 images/s au plus par le relais (limite du serveur), chiffrées de bout en bout.
+		// 1.7.2 : les 50 ms partent du début de l'envoi précédent (avant : de sa fin, le chiffrement
+		// et l'écriture s'ajoutaient et le flux plafonnait vers 15 images/s).
 		if d := 50*time.Millisecond - time.Since(lastSend); d > 0 {
 			time.Sleep(d)
 		}
+		debut := time.Now()
 		f = t.app.e2e.SealFrame(f)
 		hdr := fmt.Sprintf("CAM %d %d\n", seq, len(f))
 		if _, err := w.Write(append([]byte(hdr), f...)); err != nil {
 			return err
 		}
-		last, lastSend = seq, time.Now()
+		last, lastSend = seq, debut
 		sent++
 		if time.Since(t0) >= time.Minute {
 			if slot == 0 {

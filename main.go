@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-var linkVersion = "1.7.1"
+var linkVersion = "1.7.2"
 
 const defaultDir = "/opt/pitboard-link/data"
 
